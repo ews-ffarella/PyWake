@@ -177,11 +177,12 @@ class WeightedSum(SuperpositionModel):
                             # To keep the shape, arrays are repeated and a dummy initilized
                             # Instead of a dummy one could use a loop, but this seemed faster
                             sigma_j = np.repeat(sigma_sqr[j][na], len(k), axis=0)
-                            s1, s2 = sigma_j[Ilxx], sigma_sqr[k][Ilxx]
-                            w2w_hcw = cabs(hcw[j][na] - hcw[k])[Ilxx]
-                            w2w_dh = cabs(dh[j][na] - dh[k])[Ilxx]
+                            sigma_k = sigma_sqr[k]
+                            sigma_sum = np.where(Ilxx, sigma_j + sigma_k, 1.0)
+                            w2w_hcw = cabs(hcw[j][na] - hcw[k])
+                            w2w_dh = cabs(dh[j][na] - dh[k])
                             cross_sigma_jk = 2 * np.exp(-(w2w_hcw**2 + w2w_dh**2) /
-                                                        (2 * (s1 + s2))) * np.pi * s1 * s2 / (s1 + s2)
+                                                        (2 * sigma_sum)) * np.pi * sigma_j * sigma_k / sigma_sum
                             pair_term = 2 * np.repeat((ucn[j] * usc[j])[na], len(k), axis=0) * (ucn[k] * usc[k])
                             tmp2 = np.where(Ilxx, pair_term * cross_sigma_jk, 0.0)
                             sum2 += np.sum(tmp2, axis=0)
