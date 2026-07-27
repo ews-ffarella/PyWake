@@ -26,7 +26,10 @@ def get_pool(processes=multiprocessing.cpu_count()):
         pool_dict.clear()
 
         if platform.system() == 'Darwin':  # pragma: no cover
-            pool_dict[processes] = multiprocessing.get_context('fork').Pool(processes)
+            # Forking a process which has already started native worker threads
+            # is unsafe on macOS.  Forkserver keeps the copy-on-write benefits
+            # without cloning the caller's threads.
+            pool_dict[processes] = multiprocessing.get_context('forkserver').Pool(processes)
         else:
             pool_dict[processes] = multiprocessing.Pool(processes)
     return pool_dict[processes]

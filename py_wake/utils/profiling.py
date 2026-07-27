@@ -111,6 +111,25 @@ def check_memory_usage(f, subtract_initial=True):
     import memory_profiler
 
     def wrap(*args, **kwargs):
+        # TODO: might be that works on Linux as well
+        if sys.platform == 'darwin':
+            import tracemalloc
+
+            was_tracing = tracemalloc.is_tracing()
+            if not was_tracing:
+                tracemalloc.start()
+            initial_mem_usage = tracemalloc.get_traced_memory()[0]
+            tracemalloc.reset_peak()
+            try:
+                res = f(*args, **kwargs)
+                peak_mem_usage = tracemalloc.get_traced_memory()[1]
+            finally:
+                if not was_tracing:
+                    tracemalloc.stop()
+            if subtract_initial:
+                peak_mem_usage -= initial_mem_usage
+            return res, max(peak_mem_usage, 0) / 1024**2
+
         initial_mem_usage = get_memory_usage()
         mem_usage, res = memory_profiler.memory_usage((f, args, kwargs), interval=.02, max_usage=True, retval=True)
         if subtract_initial:

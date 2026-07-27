@@ -64,7 +64,7 @@ check_code_style:  # name the job what we like
   - *install_pixi_linux
   script:
   - pixi install --environment lint  # --locked
-  - pixi run --environment lint --as-is pycodestyle --ignore=E501,W504,E741 py_wake
+  - pixi run --environment lint --as-is lint
   tags:  # only runners with this tag can do the job [3]
   - ci-ubuntu
   rules:

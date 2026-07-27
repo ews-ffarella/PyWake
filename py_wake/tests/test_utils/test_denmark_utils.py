@@ -4,6 +4,8 @@ import pytest
 
 from py_wake.utils.denmark_utils import DKWindTurbines
 
+pytestmark = pytest.mark.xdist_group("denmark")
+
 
 def test_get_dk_turbine_data():
 

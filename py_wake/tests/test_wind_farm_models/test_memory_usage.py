@@ -1,20 +1,18 @@
 from py_wake.examples.data.hornsrev1 import V80, Hornsrev1Site, wt16_x, wt16_y
 from py_wake.deficit_models.noj import NOJ, NOJDeficit
-import os
-import psutil
 import matplotlib.pyplot as plt
 from py_wake import np
 import gc
 from py_wake.wind_farm_models.engineering_models import All2AllIterative
-import memory_profiler
 from py_wake.tests import npt
 import pytest
+import platform
 from py_wake.deficit_models.selfsimilarity import SelfSimilarityDeficit
 from py_wake.utils.profiling import check_memory_usage, get_memory_usage
 
 
 def test_memory_usage():
-    if os.name == 'posix':
+    if platform.system() == 'Linux':
         pytest.skip('Memory usage seems not to work on linux')
     wt = V80()
     site = Hornsrev1Site()
@@ -32,8 +30,6 @@ def test_memory_usage():
 
 #        print(np.min(lst), np.max(lst), np.mean(lst), np.std(lst))
         assert mem_min < mem_usage < mem_max
-
-    return
 
 
 def test_memory_leak():

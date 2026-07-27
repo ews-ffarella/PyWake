@@ -131,3 +131,6 @@ archieve
 # pixi environments
 .pixi/*
 !.pixi/config.toml
+.vscode/
+# Local test artifacts
+/.artifacts/
