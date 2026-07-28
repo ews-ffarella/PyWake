@@ -125,7 +125,7 @@ max-line-length = 150
 [tool.pixi.workspace]
 channels = ["conda-forge"]
 platforms = ["win-64", "linux-64", "osx-arm64"]
-requires-pixi = ">=0.67"  # For exclude-newer.
+requires-pixi = ">=0.68"
 exclude-newer = "1month"  # For safety.
 
 [tool.pixi.pypi-dependencies]
@@ -133,9 +133,7 @@ py_wake = { path = ".", editable = true }
 
 [tool.pixi.dependencies]
 netcdf4 = "*"
-numba = "*"
-odfpy = "*"
-pydoe2 = "*"
+h5py = "*"
 pyproj = "*"
 rasterio = "*"
 

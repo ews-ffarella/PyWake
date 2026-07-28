@@ -4,7 +4,7 @@ default:
     pull_policy: if-not-present
 
 variables:
-  PIXI_VERSION: v0.68.1
+  PIXI_VERSION: v0.74.0
 
 stages:
   - test
@@ -218,7 +218,3 @@ pypi_linux:
     - twine upload dist/* -u $TWINE_USERNAME -p $TWINE_PASSWORD
   tags:
   - ci-ubuntu
-
-
-
-
