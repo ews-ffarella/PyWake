@@ -8822,6 +8822,7 @@ packages:
   - pyproj
   - pvlib
   - pytest ; extra == 'test'
+  - pytest-xdist ; extra == 'test'
   - pytest-cov ; extra == 'test'
   - psutil ; extra == 'test'
   - memory-profiler ; extra == 'test'

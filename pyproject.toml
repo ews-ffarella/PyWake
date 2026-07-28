@@ -44,6 +44,7 @@ dynamic = ["version"]
 [project.optional-dependencies]
 
 test  = [ 'pytest',  # for testing
+          'pytest-xdist',  # parallel testing and xdist_group scheduling
           'pytest-cov',  # for calculating coverage
           'psutil',  # memory profiling
           'memory_profiler',  # memory profiling
@@ -142,6 +143,9 @@ rasterio = "*"
 python = "3.12.*"  # This is the python version that we use for testing.
 pytest-xdist = "*"
 
+[tool.pixi.feature.test.tasks]
+test = "pytest -n auto"
+
 [tool.pixi.environments]
 default = { solve-group = "default" }
 docs = { features = ["docs", "test"], solve-group = "default" }
@@ -151,7 +155,8 @@ parallel = { features = ["parallel"], solve-group = "default" }
 dev = { features = ["docs", "test", "lint"], solve-group = "default" }
 
 [tool.pixi.feature.lint.tasks]
-lint = "ruff check --fix py_wake"
+lint = "ruff check py_wake"
+lint-fix = "ruff check --fix py_wake"
 
 [tool.pytest.ini_options]
 addopts = "--dist=loadgroup"

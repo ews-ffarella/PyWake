@@ -1,4 +1,3 @@
-import os
 import tempfile
 import urllib.request
 from pathlib import Path
@@ -19,7 +18,9 @@ yl = 'Y (nord) koordinat UTM 32 Euref89'
 
 
 def _cache_folder():
-    folder = Path(os.environ.get('PYWAKE_CACHE_DIR', Path(tempfile.gettempdir()) / 'py_wake'))
+    # Runtime data must live outside site-packages, which can be read-only in
+    # system-wide, containerized, and other managed installations.
+    folder = Path(tempfile.gettempdir()) / 'py_wake'
     folder.mkdir(parents=True, exist_ok=True)
     return folder
 

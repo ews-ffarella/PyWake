@@ -1,12 +1,14 @@
-# Match the non-interactive Windkit setup used by CI.
-import platformdirs
-windkit_config = (
-    platformdirs.user_config_path(
-        appname="windkit", appauthor="DTU Wind Energy", roaming=True
-    ) / "windkit.ini"
-)
-windkit_config.parent.mkdir(parents=True, exist_ok=True)
-windkit_config.write_text("[user_data]\nname=test\nemail=test@dtu.dk\ninstitution=DTU Wind\n")
+import os
+import sys
+
+
+# Windkit reads these settings before falling back to interactive configuration.
+os.environ.setdefault("WINDKIT_NAME", "test")
+os.environ.setdefault("WINDKIT_EMAIL", "test@dtu.dk")
+os.environ.setdefault("WINDKIT_INSTITUTION", "DTU Wind")
+
+if sys.platform == "darwin":
+    os.environ.setdefault("PYWAKE_MULTIPROCESSING_START_METHOD", "forkserver")
 
 
 def _disable_interactive_matplotlib():

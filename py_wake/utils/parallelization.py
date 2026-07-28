@@ -1,6 +1,7 @@
 import atexit
 import gc
 import multiprocessing
+import os
 import platform
 from itertools import starmap
 
@@ -26,10 +27,8 @@ def get_pool(processes=multiprocessing.cpu_count()):
         pool_dict.clear()
 
         if platform.system() == 'Darwin':  # pragma: no cover
-            # Forking a process which has already started native worker threads
-            # is unsafe on macOS.  Forkserver keeps the copy-on-write benefits
-            # without cloning the caller's threads.
-            pool_dict[processes] = multiprocessing.get_context('forkserver').Pool(processes)
+            start_method = os.environ.get('PYWAKE_MULTIPROCESSING_START_METHOD', 'fork')
+            pool_dict[processes] = multiprocessing.get_context(start_method).Pool(processes)
         else:
             pool_dict[processes] = multiprocessing.Pool(processes)
     return pool_dict[processes]
