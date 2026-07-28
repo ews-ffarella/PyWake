@@ -112,7 +112,7 @@ def check_memory_usage(f, subtract_initial=True):
 
     def wrap(*args, **kwargs):
         # TODO: might be that works on Linux as well
-        if sys.platform == 'darwin':
+        if sys.platform in ('darwin', 'linux'):  # pragma: no cover
             import tracemalloc
 
             was_tracing = tracemalloc.is_tracing()
