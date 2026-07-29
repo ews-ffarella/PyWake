@@ -158,3 +158,4 @@ lint-fix = "ruff check --fix py_wake"
 
 [tool.pytest.ini_options]
 addopts = "--dist=loadgroup"
+markers = ["slow: tests that take a long time to execute; disable them with '-m \"not slow\"'"]

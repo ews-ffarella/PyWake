@@ -32,6 +32,7 @@ def test_memory_usage():
         assert mem_min < mem_usage < mem_max
 
 
+@pytest.mark.slow
 def test_memory_leak():
 
     N = 10

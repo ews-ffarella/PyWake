@@ -12,6 +12,7 @@ N_WT = {'Rødsand1': 72, 'Rødsand2': 90, 'Hornsrev1': 80, 'Hornsrev2': 91, 'Hor
         'Anholt': 111, 'Middelgrunden': 20, 'Vesterhav syd': 20, 'Vesterhav nord': 21, 'Krigers Flak': 72}
 
 
+@pytest.mark.slow
 def test_get_dk_turbine_data():
 
     xlim, ylim = (690000, 700000), (6170000, 6180000)

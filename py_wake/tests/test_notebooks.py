@@ -21,9 +21,14 @@ def get_notebooks():
 
 
 notebooks = get_notebooks()
+slow_notebooks = {'Shadow.ipynb', 'Site.ipynb', 'ExternalWindFarms.ipynb'}
 
 
-@pytest.mark.parametrize("notebook", notebooks, ids=[os.path.basename(nb.filename) for nb in notebooks])
+@pytest.mark.parametrize(
+    "notebook",
+    [pytest.param(nb, marks=pytest.mark.slow) if os.path.basename(nb.filename) in slow_notebooks else nb
+     for nb in notebooks],
+    ids=[os.path.basename(nb.filename) for nb in notebooks])
 @pytest.mark.xdist_group("notebooks")
 def test_notebooks(notebook, tmp_path, monkeypatch):
     import matplotlib.pyplot as plt
