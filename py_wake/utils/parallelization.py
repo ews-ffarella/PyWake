@@ -26,8 +26,13 @@ def get_pool(processes=multiprocessing.cpu_count()):
             pool.close()
         pool_dict.clear()
 
+        start_method = None
         if platform.system() == 'Darwin':  # pragma: no cover
             start_method = os.environ.get('PYWAKE_MULTIPROCESSING_START_METHOD', 'fork')
+        elif platform.system() == 'Linux':  # pragma: no cover
+            start_method = os.environ.get('PYWAKE_MULTIPROCESSING_START_METHOD')
+
+        if start_method:  # pragma: no cover
             pool_dict[processes] = multiprocessing.get_context(start_method).Pool(processes)
         else:
             pool_dict[processes] = multiprocessing.Pool(processes)

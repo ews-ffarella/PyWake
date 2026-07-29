@@ -7,7 +7,7 @@ os.environ.setdefault("WINDKIT_NAME", "test")
 os.environ.setdefault("WINDKIT_EMAIL", "test@dtu.dk")
 os.environ.setdefault("WINDKIT_INSTITUTION", "DTU Wind")
 
-if sys.platform == "darwin":
+if sys.platform in {"darwin", "linux"}:
     os.environ.setdefault("PYWAKE_MULTIPROCESSING_START_METHOD", "forkserver")
 
 
