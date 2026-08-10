@@ -19,6 +19,7 @@ stages:
   - export PATH="/root/.pixi/bin:$PATH"
 
 .install_pixi_windows: &install_pixi_windows
+  - New-Item -ItemType Directory -Path C:\Users\ContainerAdministrator\.pixi\bin\ -Force
   - Invoke-WebRequest -Uri https://github.com/prefix-dev/pixi/releases/download/$PIXI_VERSION/pixi-x86_64-pc-windows-msvc.exe -OutFile C:\Users\ContainerAdministrator\.pixi\bin\pixi.exe
   - $env:Path += ';C:\Users\ContainerAdministrator\.pixi\bin'
 
