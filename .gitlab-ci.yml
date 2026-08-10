@@ -19,7 +19,6 @@ stages:
   - export PATH="/root/.pixi/bin:$PATH"
 
 .install_pixi_windows: &install_pixi_windows
-  - winget install Microsoft.PowerShell
   - $env:PIXI_VERSION=$PIXI_VERSION
   - powershell -ExecutionPolicy Bypass -c "irm -useb https://pixi.sh/install.ps1 | iex"
   - $env:Path += ';C:\Users\ContainerAdministrator\.pixi\bin'
@@ -76,7 +75,8 @@ check_code_style:  # name the job what we like
 test_PyWake_windows:  # name the job what we like
   stage:  # build, test, deploy defined by default [2]
     test
-  image: registry.windenergy.dtu.dk/dockerimages/windows-python:ltsc2019_py312
+  # image: registry.windenergy.dtu.dk/dockerimages/windows-python:ltsc2019_py312
+  image: python:$PYTHON_VERSION-windowsservercore-1809
   before_script:
   - *install_pixi_windows
   script:  # runs on windows machine due to tag below
