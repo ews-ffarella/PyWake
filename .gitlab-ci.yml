@@ -19,32 +19,7 @@ stages:
   - export PATH="/root/.pixi/bin:$PATH"
 
 .install_pixi_windows: &install_pixi_windows
-  - $env:PIXI_VERSION=$PIXI_VERSION
-  - $Error.Clear()
-  - |
-    try {
-      irm -useb https://pixi.sh/install.ps1 -ErrorAction Stop | Out-Null
-      Write-Host "SUCCESS - request completed without throwing" -ForegroundColor Green
-    } catch {
-      Write-Host "CAUGHT:" -ForegroundColor Yellow
-      $_.Exception | Format-List * -Force
-    }
-    if ($Error.Count -gt 0) {
-      Write-Host "`n--- Last recorded error ---" -ForegroundColor Yellow
-      $Error[0].Exception.GetType().FullName
-      $Error[0].Exception | Format-List * -Force
-      $Error[0].Exception.InnerException | Format-List * -Force
-    } else {
-      Write-Host "`nNo errors recorded at all - the request genuinely succeeded." -ForegroundColor Green
-    }
-  - "[Net.ServicePointManager]::SecurityProtocol"
-  - "[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12"
-  - "[Net.ServicePointManager]::SecurityProtocol"
-  - (Invoke-WebRequest https://www.microsoft.com -UseBasicParsing).StatusCode
-  - Invoke-WebRequest https://github.com -UseBasicParsing
-  - Invoke-WebRequest https://raw.githubusercontent.com -UseBasicParsing
-  - (Invoke-WebRequest https://pixi.sh -UseBasicParsing).StatusCode
-  - powershell -ExecutionPolicy Bypass -c "[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; irm -useb https://pixi.sh/install.ps1 | iex"
+  - Invoke-WebRequest -Uri https://github.com/prefix-dev/pixi/releases/download/{$PIXI_VERSION}/pixi-x86_64-pc-windows-msvc.exe -OutFile C:\Users\ContainerAdministrator\.pixi\bin\pixi.exe
   - $env:Path += ';C:\Users\ContainerAdministrator\.pixi\bin'
 
 # ===== TEST PyWake debian=====
