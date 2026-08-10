@@ -22,6 +22,9 @@ stages:
   - $env:PIXI_VERSION=$PIXI_VERSION
   - Test-NetConnection pixi.sh -Port 443
   - try {irm -useb https://pixi.sh/install.ps1 | Out-Null} catch {$_.Exception.InnerException | Format-List * -Force}
+  - certutil -generateSSTFromWU roots.sst
+  - Import-Certificate -FilePath roots.sst -CertStoreLocation Cert:\LocalMachine\Root
+  - Remove-Item roots.sst
   - powershell -ExecutionPolicy Bypass -c "[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; irm -useb https://pixi.sh/install.ps1 | iex"
   - $env:Path += ';C:\Users\ContainerAdministrator\.pixi\bin'
 
