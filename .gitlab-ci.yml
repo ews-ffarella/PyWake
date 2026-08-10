@@ -20,12 +20,23 @@ stages:
 
 .install_pixi_windows: &install_pixi_windows
   - $env:PIXI_VERSION=$PIXI_VERSION
-  - Test-NetConnection pixi.sh -Port 443
-  - try {irm -useb https://pixi.sh/install.ps1 | Out-Null} catch {$_.Exception.InnerException | Format-List * -Force}
-  - certutil -generateSSTFromWU roots.sst
-  - Import-Certificate -FilePath roots.sst -CertStoreLocation Cert:\LocalMachine\Root
-  - Remove-Item roots.sst
-  - try {irm -useb https://pixi.sh/install.ps1 | Out-Null} catch {$_.Exception.InnerException | Format-List * -Force}
+  - $Error.Clear()
+  - |
+    try {
+      irm -useb https://pixi.sh/install.ps1 -ErrorAction Stop | Out-Null
+      Write-Host "SUCCESS - request completed without throwing" -ForegroundColor Green
+    } catch {
+      Write-Host "CAUGHT:" -ForegroundColor Yellow
+      $_.Exception | Format-List * -Force
+    }
+    if ($Error.Count -gt 0) {
+      Write-Host "`n--- Last recorded error ---" -ForegroundColor Yellow
+      $Error[0].Exception.GetType().FullName
+      $Error[0].Exception | Format-List * -Force
+      $Error[0].Exception.InnerException | Format-List * -Force
+    } else {
+      Write-Host "`nNo errors recorded at all - the request genuinely succeeded." -ForegroundColor Green
+    }
   - powershell -ExecutionPolicy Bypass -c "[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; irm -useb https://pixi.sh/install.ps1 | iex"
   - $env:Path += ';C:\Users\ContainerAdministrator\.pixi\bin'
 
