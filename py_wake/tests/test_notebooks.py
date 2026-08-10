@@ -29,7 +29,6 @@ slow_notebooks = {'Shadow.ipynb', 'Site.ipynb', 'ExternalWindFarms.ipynb'}
     [pytest.param(nb, marks=pytest.mark.slow) if os.path.basename(nb.filename) in slow_notebooks else nb
      for nb in notebooks],
     ids=[os.path.basename(nb.filename) for nb in notebooks])
-@pytest.mark.xdist_group("notebooks")
 def test_notebooks(notebook, tmp_path, monkeypatch):
     import matplotlib.pyplot as plt
     if (str(Path(notebook.filename).relative_to(os.path.dirname(py_wake.__file__) + "/../docs/notebooks/")) in
@@ -63,7 +62,6 @@ def test_notebooks(notebook, tmp_path, monkeypatch):
             warnings.filterwarnings('ignore', 'The .* model is not representative of the setup used in the literature')
             notebook.check_code()
         notebook.check_links()
-        notebook.remove_empty_end_cell(save=False)
         # notebook.check_pip_header()
     except Exception as e:
         raise Exception(notebook.filename + " failed") from e

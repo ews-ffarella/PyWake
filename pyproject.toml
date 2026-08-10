@@ -47,7 +47,6 @@ test  = [ 'pytest',  # for testing
           'pytest-xdist',  # parallel testing and xdist_group scheduling
           'pytest-cov',  # for calculating coverage
           'psutil',  # memory profiling
-          'memory_profiler',  # memory profiling
           'line_profiler',  # to check speed
           'scikit-learn',  # MinMaxScaler
           'surrogates-interface',
@@ -159,3 +158,4 @@ lint-fix = "ruff check --fix py_wake"
 [tool.pytest.ini_options]
 addopts = "--dist=loadgroup"
 markers = ["slow: tests that take a long time to execute; disable them with '-m \"not slow\"'"]
+testpaths = ["py_wake/tests"]

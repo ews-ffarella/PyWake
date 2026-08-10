@@ -4,7 +4,7 @@ default:
     pull_policy: if-not-present
 
 variables:
-  PIXI_VERSION: v0.74.0
+  PIXI_VERSION: v0.76.2
 
 stages:
   - test

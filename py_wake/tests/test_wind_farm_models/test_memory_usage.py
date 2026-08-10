@@ -42,12 +42,15 @@ def test_memory_leak():
 
     wfm_lst = [NOJ(site, wt), All2AllIterative(site, wt, wake_deficitModel=NOJDeficit())]
     memory_usage = np.zeros((len(wfm_lst), N))
-    for i, wfm in enumerate(wfm_lst):
-        memory_usage[i, 0] = get_memory_usage()
-        for j in range(1, N):
-            wfm(wt16_x, wt16_y, ws=10, wd=np.arange(0, 360, 30))
-            gc.collect()
-            memory_usage[i, j] = get_memory_usage()
+    # warmup before measuring memory usage
+    # this makes the test more robust on macos
+    for _ in range(2):
+        for i, wfm in enumerate(wfm_lst):
+            memory_usage[i, 0] = get_memory_usage()
+            for j in range(1, N):
+                wfm(wt16_x, wt16_y, ws=10, wd=np.arange(0, 360, 30))
+                gc.collect()
+                memory_usage[i, j] = get_memory_usage()
     npt.assert_array_less(memory_usage - memory_usage[:, :1], 1)  # at most 1mb more than initial usage
     if 0:
         for i, wfm in enumerate(wfm_lst):

@@ -34,5 +34,6 @@ def ptf(filename, known_hash=None, path=None, processor=None):
         return pooch.retrieve(url=url, path=path, known_hash=known_hash, processor=processor)
 
 
-def clear_ptf(path):
+def clear_ptf(path=None):
+    path = Path(path) if path is not None else Path.home() / 'PyWakeTestFiles'
     shutil.rmtree(path)

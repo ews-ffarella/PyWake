@@ -12,11 +12,19 @@ if sys.platform in {"darwin", "linux"}:
 
 
 def _disable_interactive_matplotlib():
-    import matplotlib
     import matplotlib.pyplot as plt
-    matplotlib.use("Agg")
-    plt.show = lambda *args, **kwargs: None
+    plt.switch_backend("Agg")
 
 
-# Comment out if plotting is required for debugging in tests
-_disable_interactive_matplotlib()
+def pytest_addoption(parser):
+    parser.addoption(
+        "--no-show",
+        action="store_true",
+        default=False,
+        help="disable interactive Matplotlib windows during tests",
+    )
+
+
+def pytest_configure(config):
+    if config.getoption("--no-show"):
+        _disable_interactive_matplotlib()
