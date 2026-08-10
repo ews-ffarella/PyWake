@@ -21,7 +21,7 @@ stages:
 .install_pixi_windows: &install_pixi_windows
   - $env:PIXI_VERSION=$PIXI_VERSION
   - "[Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12"
-  - powershell -ExecutionPolicy Bypass -c "irm -useb https://pixi.sh/install.ps1 | iex"
+  - irm -useb https://pixi.sh/install.ps1 | iex
   - $env:Path += ';C:\Users\ContainerAdministrator\.pixi\bin'
 
 # ===== TEST PyWake debian=====
