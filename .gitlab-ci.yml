@@ -20,6 +20,8 @@ stages:
 
 .install_pixi_windows: &install_pixi_windows
   - $env:PIXI_VERSION=$PIXI_VERSION
+  # Force TLS 1.2 to avoid 'irm : The request was aborted: Could not create SSL/TLS secure channel.'
+  - [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
   - powershell -ExecutionPolicy Bypass -c "irm -useb https://pixi.sh/install.ps1 | iex"
   - $env:Path += ';C:\Users\ContainerAdministrator\.pixi\bin'
 
