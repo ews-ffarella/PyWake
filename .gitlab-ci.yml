@@ -20,6 +20,7 @@ stages:
 
 .install_pixi_windows: &install_pixi_windows
   - $env:PIXI_VERSION=$PIXI_VERSION
+  - Test-NetConnection pixi.sh -Port 443
   - powershell -ExecutionPolicy Bypass -c "[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; irm -useb https://pixi.sh/install.ps1 | iex"
   - $env:Path += ';C:\Users\ContainerAdministrator\.pixi\bin'
 
