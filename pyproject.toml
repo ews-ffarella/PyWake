@@ -141,7 +141,7 @@ python = "3.12.*"  # This is the python version that we use for testing.
 pytest-xdist = "*"
 
 [tool.pixi.feature.test.tasks]
-test = "pytest -n auto"
+test = "pytest -n auto --no-show"
 
 [tool.pixi.environments]
 default = { solve-group = "default" }
