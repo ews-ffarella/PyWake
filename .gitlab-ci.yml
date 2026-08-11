@@ -19,8 +19,11 @@ stages:
   - export PATH="/root/.pixi/bin:$PATH"
 
 .install_pixi_windows: &install_pixi_windows
-  - New-Item -ItemType Directory -Path C:\Users\ContainerAdministrator\.pixi\bin\ -Force
-  - Invoke-WebRequest -Uri https://github.com/prefix-dev/pixi/releases/download/$PIXI_VERSION/pixi-x86_64-pc-windows-msvc.exe -OutFile C:\Users\ContainerAdministrator\.pixi\bin\pixi.exe
+  # This is the recommended command to install pixi, as explained at https://pixi.prefix.dev/latest/installation/
+  # - powershell -ExecutionPolicy Bypass -c "irm -useb https://pixi.sh/install.ps1 | iex"
+  # It is disabled because it causes "The request was aborted: Could not create SSL/TLS secure channel."
+  # Instead, we take the installer from the GitHub release.
+  - powershell -ExecutionPolicy Bypass -c "irm -useb https://github.com/prefix-dev/pixi/releases/download/$PIXI_VERSION/install.ps1 | iex"
   - $env:Path += ';C:\Users\ContainerAdministrator\.pixi\bin'
 
 # ===== TEST PyWake debian=====
@@ -75,9 +78,7 @@ check_code_style:  # name the job what we like
 test_PyWake_windows:  # name the job what we like
   stage:  # build, test, deploy defined by default [2]
     test
-  # image: registry.windenergy.dtu.dk/dockerimages/windows-python:ltsc2019_py312
-  # image: python:$PYTHON_VERSION-windowsservercore-1809
-  image: mcr.microsoft.com/windows:1809
+  image: mcr.microsoft.com/windows:ltsc2019
   before_script:
   - *install_pixi_windows
   script:  # runs on windows machine due to tag below
