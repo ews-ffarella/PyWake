@@ -19,6 +19,7 @@ stages:
   - export PATH="/root/.pixi/bin:$PATH"
 
 .install_pixi_windows: &install_pixi_windows
+  - $env:PIXI_VERSION=$PIXI_VERSION
   # This is the recommended command to install pixi, as explained at https://pixi.prefix.dev/latest/installation/
   # - powershell -ExecutionPolicy Bypass -c "irm -useb https://pixi.sh/install.ps1 | iex"
   # It is disabled because it causes "The request was aborted: Could not create SSL/TLS secure channel."
