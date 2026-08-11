@@ -7,13 +7,12 @@ os.environ.setdefault("WINDKIT_NAME", "test")
 os.environ.setdefault("WINDKIT_EMAIL", "test@dtu.dk")
 os.environ.setdefault("WINDKIT_INSTITUTION", "DTU Wind")
 
-if sys.platform in {"darwin", "linux"}:
-    os.environ.setdefault("PYWAKE_MULTIPROCESSING_START_METHOD", "forkserver")
-
 
 def _disable_interactive_matplotlib():
     import matplotlib.pyplot as plt
     plt.switch_backend("Agg")
+    # Avoids a bunch warnings on the test run
+    plt.show = lambda *args, **kwargs: None
 
 
 def pytest_addoption(parser):
